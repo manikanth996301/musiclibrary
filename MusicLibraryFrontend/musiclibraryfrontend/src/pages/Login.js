@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { setToken } from "../utils/auth";
-import "../Login.css";
+import "../styles/Login.css";
 import { Link } from "react-router-dom";
 function Login() {
   const [email, setEmail] = useState("");

@@ -5,15 +5,29 @@ const createSong = async (data) => {
   return song;
 };
 
+// const getAllSongs = async (role) => {
+
+//   if (role === "admin") {
+//     return await Song.find(); 
+//   }
+
+//   return await Song.find({ isVisible: true }); 
+
+// };
 const getAllSongs = async (role) => {
 
   if (role === "admin") {
-    return await Song.find(); 
+    return await Song.find()
+      .populate("artist")
+      .populate("album");
   }
 
-  return await Song.find({ isVisible: true }); 
+  return await Song.find({ isVisible: true })
+    .populate("artist")
+    .populate("album");
 
 };
+
 const getSongById = async (id) => {
   const song = await Song.findById(id);
   return song;

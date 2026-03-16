@@ -1,0 +1,189 @@
+
+.songs-page {
+  padding: 28px 32px;
+  height: 100%;
+  min-height: 0;            
+  font-family: 'Nunito', sans-serif;
+  background: #0d0b1e;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;         
+}
+
+.songs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-shrink: 0;           
+}
+
+.songs-eyebrow {
+  font-size: 11px;
+  color: rgba(160, 140, 220, 0.4);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.songs-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: #e8e4ff;
+}
+
+.songs-add-btn {
+  display: inline-flex;
+  align-items: center; gap: 7px;
+  background: linear-gradient(135deg, #7c4dff, #448aff);
+  border: none; border-radius: 10px;
+  padding: 9px 18px;
+  color: white; font-size: 13px; font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.songs-add-btn:hover { opacity: 0.88; color: white; }
+
+
+.songs-search-wrap {
+  position: relative;
+  margin-bottom: 24px;
+  flex-shrink: 0;          
+}
+.songs-search-icon {
+  position: absolute; left: 14px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px; color: rgba(160, 140, 220, 0.5);
+}
+.songs-search {
+  width: 100%;
+  padding: 11px 16px 11px 42px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(124, 77, 255, 0.2);
+  border-radius: 12px;
+  color: #e8e4ff; font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.songs-search::placeholder { color: rgba(160, 140, 220, 0.35); }
+.songs-search:focus { border-color: rgba(124, 77, 255, 0.5); }
+
+
+
+
+
+.songs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.songs-table thead tr {
+  border-bottom: 1px solid rgba(124, 77, 255, 0.15);
+}
+.songs-table th {
+  padding: 10px 14px;
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(160, 140, 220, 0.4);
+  text-align: left;
+}
+.songs-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.songs-table tbody tr:hover { background: rgba(124, 77, 255, 0.07); }
+.songs-table td { padding: 12px 14px; vertical-align: middle; }
+
+.songs-num {
+  width: 36px;
+  color: rgba(160, 140, 220, 0.3);
+  font-size: 13px; text-align: center;
+}
+
+
+.songs-cell { display: flex; align-items: center; gap: 13px; }
+.songs-thumb {
+  width: 42px; height: 42px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.thumb-purple { background: linear-gradient(135deg, #7c4dff, #e040fb); }
+.thumb-blue   { background: linear-gradient(135deg, #448aff, #26c6da); }
+.thumb-pink   { background: linear-gradient(135deg, #ff4081, #ff6e40); }
+.thumb-green  { background: linear-gradient(135deg, #00c853, #448aff); }
+.thumb-amber  { background: linear-gradient(135deg, #ff9800, #e040fb); }
+
+.songs-name {
+  font-size: 14px; font-weight: 700;
+  color: #e0d8ff; text-decoration: none;
+}
+.songs-name:hover { color: #a78bfa; }
+
+.col-artist { color: rgba(200, 185, 240, 0.75); font-weight: 600; font-size: 13px; }
+.col-album  { color: rgba(160, 140, 220, 0.55); font-size: 13px; }
+.col-dir    { color: rgba(160, 140, 220, 0.4);  font-size: 13px; }
+
+
+.status-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.dot-on  { background: #69f0ae; }
+.dot-off { background: rgba(160, 140, 220, 0.25); }
+
+.status-label { font-size: 12px; font-weight: 600; }
+.label-on  { color: #69f0ae; }
+.label-off { color: rgba(160, 140, 220, 0.4); }
+
+
+.songs-actions { display: flex; align-items: center; gap: 8px; }
+
+.act-play {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(124, 77, 255, 0.15);
+  border: 1px solid rgba(124, 77, 255, 0.25);
+  color: #a78bfa; font-size: 10px;
+  cursor: pointer; transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.act-play:hover { background: rgba(124, 77, 255, 0.35); }
+
+.act-btn {
+  padding: 5px 12px; border-radius: 7px;
+  font-size: 11px; font-weight: 700;
+  cursor: pointer; border: 1px solid;
+  font-family: 'Nunito', sans-serif;
+  text-decoration: none;
+  transition: all 0.15s;
+  display: inline-flex; align-items: center;
+}
+.act-edit   { background: rgba(255,152,0,0.1); border-color: rgba(255,152,0,0.3); color: #ffb74d; }
+.act-edit:hover { background: rgba(255,152,0,0.2); }
+.act-delete { background: rgba(244,67,54,0.1); border-color: rgba(244,67,54,0.25); color: #ef9a9a; }
+.act-delete:hover { background: rgba(244,67,54,0.2); }
+.act-hide   { background: rgba(160,140,220,0.08); border-color: rgba(160,140,220,0.2); color: rgba(160,140,220,0.6); }
+.act-hide:hover { background: rgba(160,140,220,0.15); }
+.act-show   { background: rgba(0,200,83,0.1); border-color: rgba(0,200,83,0.25); color: #69f0ae; }
+.act-show:hover { background: rgba(0,200,83,0.2); }
+
+.songs-fill-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 20px;
+  color: rgba(124, 77, 255, 0.15);
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px dashed rgba(124, 77, 255, 0.08);
+  margin-top: 20px;
+  flex-shrink: 0;          
+}
+
+.hint-icon { font-size: 18px; opacity: 0.3; }
+.hint-text { color: rgba(160, 140, 220, 0.2); letter-spacing: 0.5px; }

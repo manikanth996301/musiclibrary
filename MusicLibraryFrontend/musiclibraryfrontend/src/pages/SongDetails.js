@@ -1,169 +1,119 @@
-
-
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { useParams } from "react-router-dom";
-import addsongs from "../assets/addsongs.jpg";
-import cardback from "../assets/cardback.jpg";
-function SongDetails({setCurrentSong}) {
+import { useParams, useNavigate } from "react-router-dom";
+import "../styles/SongDetails.css";
 
-  const { id } = useParams();
+const INFO_CARDS = [
+  { key: "artist",        label: "Artist",         icon: "🎤", cls: "ic-purple" },
+  { key: "album",         label: "Album",          icon: "💿", cls: "ic-blue"   },
+  { key: "musicDirector", label: "Music Director", icon: "🎼", cls: "ic-pink"   },
+  { key: "releaseDate",   label: "Release Date",   icon: "📅", cls: "ic-teal"   },
+];
+
+function SongDetails({ setCurrentSong }) {
+  const { id }      = useParams();
+  const navigate    = useNavigate();
   const [song, setSong] = useState(null);
 
-  useEffect(() => {
-    fetchSong();
-  }, [id]);
+  useEffect(() => { fetchSong(); }, [id]);
 
   const fetchSong = async () => {
-
     try {
-
       const token = localStorage.getItem("token");
-
-      const response = await axios.get(
-        `http://localhost:5000/api/songs/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
-      setSong(response.data);
-
-    } catch (error) {
-
+      const res = await axios.get(`http://localhost:5000/api/songs/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setSong(res.data);
+    } catch (e) {
       console.error("Error fetching song details");
-
     }
+  };
 
+  const formatDate = (dateStr) => {
+    if (!dateStr) return "—";
+    return new Date(dateStr).toLocaleDateString("en-US", {
+      year: "numeric", month: "short", day: "numeric",
+    });
+  };
+
+  const getValue = (key) => {
+    if (key === "releaseDate") return formatDate(song.releaseDate);
+    return song[key] || "—";
   };
 
   if (!song) {
-    return <div className="container mt-5">Loading...</div>;
+    return (
+      <div className="sd-loading">
+        <div className="sd-spinner" /> Loading song...
+      </div>
+    );
   }
 
+  return (
+    <div className="sd-page">
 
-return (
-  <div
-    style={{
-      minHeight: "100vh",
-      backgroundImage: `url(${addsongs})`,
-      backgroundSize: "cover",
-      backgroundPosition: "center",
-      backgroundAttachment: "fixed"
-    }}
-  >
-    <div
-      style={{
-        background: "rgba(255,255,255,0.9)",
-        minHeight: "100vh",
-        paddingTop: "40px"
-      }}
-    >
-      <div className="container">
-
-        <div className="card shadow-lg p-4">
-        <div
-  className="card shadow-lg p-4 text-white"
-  style={{
-    backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${cardback})`,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    border: "none"
-  }}
->
-
-          <h2 className="text-center mb-4">{song.songName}</h2>
-
-          <div className="row">
-
-            <div className="col-md-6 mb-3">
-              <div
-                className="p-3 border rounded text-white d-flex flex-column justify-content-center"
-                style={{
-                  backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${cardback})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  height: "120px"
-                }}
-              >
-                <strong>Artist</strong>
-                <p className="mb-0">{song.artist}</p>
-              </div>
-            </div>
-
-            <div className="col-md-6 mb-3">
-              <div
-                className="p-3 border rounded text-white d-flex flex-column justify-content-center"
-                style={{
-                  backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${cardback})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  height: "120px"
-                }}
-              >
-                <strong>Album</strong>
-                <p className="mb-0">{song.album}</p>
-              </div>
-            </div>
-
-            <div className="col-md-6 mb-3">
-              <div
-                className="p-3 border rounded text-white d-flex flex-column justify-content-center"
-                style={{
-                  backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${cardback})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  height: "120px"
-                }}
-              >
-                <strong>Music Director</strong>
-                <p className="mb-0">{song.musicDirector}</p>
-              </div>
-            </div>
-
-            <div className="col-md-6 mb-3">
-              <div
-                className="p-3 border rounded text-white d-flex flex-column justify-content-center"
-                style={{
-                  backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${cardback})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  height: "120px"
-                }}
-              >
-                <strong>Release Date</strong>
-                <p className="mb-0">
-                  {new Date(song.releaseDate).toLocaleDateString()}
-                </p>
-              </div>
-            </div>
-
+   
+      <div className="sd-hero">
+        <div className="sd-hero-art">🎵</div>
+        <div className="sd-hero-info">
+          <div className="sd-eyebrow">Song Details</div>
+          <h1 className="sd-title">{song.songName}</h1>
+          <div className="sd-artist">{song.artist}</div>
+          <div className="sd-tags">
+            {song.album      && <span className="sd-tag">💿 {song.album}</span>}
+            {song.movieName  && <span className="sd-tag">🎬 {song.movieName}</span>}
+            {song.releaseDate && (
+              <span className="sd-tag">
+                📅 {new Date(song.releaseDate).getFullYear()}
+              </span>
+            )}
           </div>
+        </div>
+      </div>
 
-          <div className="text-center mt-4">
-           
-            <button
-  className="btn btn-success mb-3"
-  onClick={() => setCurrentSong(song.songUrl)}
->
-  Play Song
-</button>
+      <div className="sd-controls-bar">
+        <button
+          className="sd-play-main"
+          onClick={() => setCurrentSong(song.songUrl)}
+        >
+          ▶ &nbsp;Play Song
+        </button>
+        <div className="sd-icon-btn" title="Add to playlist">＋</div>
+        <div className="sd-icon-btn" title="Like">♥</div>
+        <div className="sd-icon-btn" title="Back"
+          onClick={() => navigate("/songs")}>←</div>
+      </div>
 
-<audio controls style={{ width: "100%" }}>
-  <source src={`http://localhost:5000${song.songUrl}`} type="audio/mpeg" />
-</audio>
-          </div>
+      <div className="sd-body">
 
+       
+        <div className="sd-info-grid">
+          {INFO_CARDS.map(({ key, label, icon, cls }) => (
+            <div className="sd-info-card" key={key}>
+              <div className={`sd-info-icon ${cls}`}>{icon}</div>
+              <div>
+                <div className="sd-info-label">{label}</div>
+                <div className="sd-info-value">{getValue(key)}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+       
+        <div className="sd-player-section">
+          <div className="sd-player-label">Audio Player</div>
+          <audio
+            controls
+            className="sd-audio"
+            src={`http://localhost:5000${song.songUrl}`}
+          >
+            <source src={`http://localhost:5000${song.songUrl}`} type="audio/mpeg" />
+          </audio>
         </div>
 
       </div>
     </div>
-  </div>
-  </div>
-);
+  );
 }
 
 export default SongDetails;

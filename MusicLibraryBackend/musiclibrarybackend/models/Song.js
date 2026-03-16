@@ -7,16 +7,19 @@ const songSchema = new mongoose.Schema(
     required: true
   },
   artist: {
-    type: String,
-    required: true
-  },
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Artist",
+  required: true
+},
+
   musicDirector: {
     type: String,
-    required: true
+    required: false
   },
   album: {
-    type: String
-  },
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Album"
+},
   releaseDate: {
     type: Date
   },

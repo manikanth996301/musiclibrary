@@ -1,0 +1,211 @@
+
+.addsong-page {
+  padding: 32px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: 'Nunito', sans-serif;
+  background: #0d0b1e;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.addsong-eyebrow {
+  font-size: 11px; color: rgba(160,140,220,0.4);
+  letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px;
+}
+.addsong-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px; font-weight: 700; color: #e8e4ff; margin-bottom: 4px;
+}
+.addsong-sub {
+  font-size: 13px; color: rgba(160,140,220,0.4); margin-bottom: 28px;
+}
+
+
+.addsong-card {
+  background: rgba(30,22,60,0.8);
+  border: 1px solid rgba(124,77,255,0.14);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 40px;
+}
+
+.addsong-sec-label {
+  font-size: 10px; font-weight: 800; letter-spacing: 1.6px;
+  text-transform: uppercase; color: rgba(160,140,220,0.4);
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(124,77,255,0.08);
+}
+
+
+.addsong-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 14px;
+}
+
+.addsong-field { display: flex; flex-direction: column; gap: 6px; }
+.addsong-label {
+  font-size: 11px; font-weight: 700;
+  color: rgba(160,140,220,0.55); letter-spacing: 0.5px;
+}
+.addsong-req { color: #a78bfa; margin-left: 2px; }
+
+.addsong-input {
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(124,77,255,0.18);
+  border-radius: 10px; color: #e8e4ff;
+  font-size: 13px; font-family: 'Nunito', sans-serif;
+  outline: none; transition: border-color 0.2s, background 0.2s;
+  width: 100%; box-sizing: border-box;
+}
+.addsong-input::placeholder { color: rgba(160,140,220,0.3); }
+.addsong-input:focus {
+  border-color: rgba(124,77,255,0.5);
+  background: rgba(124,77,255,0.05);
+}
+input[type="date"].addsong-input { color-scheme: dark; }
+
+.addsong-input-row { display: flex; gap: 8px; align-items: center; }
+.addsong-input-row .addsong-input { flex: 1; }
+.addsong-plus-btn {
+  width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+  background: rgba(124,77,255,0.15);
+  border: 1px solid rgba(124,77,255,0.3);
+  color: #a78bfa; font-size: 18px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.addsong-plus-btn:hover { background: rgba(124,77,255,0.3); color: #c4b5fd; }
+
+.addsong-divider {
+  height: 1px; background: rgba(124,77,255,0.08); margin: 20px 0;
+}
+
+
+.addsong-footer {
+  display: flex; gap: 12px; align-items: center; margin-top: 24px;
+}
+.addsong-submit-btn {
+  padding: 11px 28px; border-radius: 11px;
+  background: linear-gradient(135deg, #7c4dff, #448aff);
+  border: none; color: white; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: 'Nunito', sans-serif; transition: opacity 0.2s;
+}
+.addsong-submit-btn:hover { opacity: 0.88; }
+.addsong-cancel-btn {
+  padding: 11px 20px; border-radius: 11px;
+  background: rgba(160,140,220,0.07);
+  border: 1px solid rgba(160,140,220,0.15);
+  color: rgba(160,140,220,0.55); font-size: 13px; font-weight: 700;
+  cursor: pointer; font-family: 'Nunito', sans-serif;
+}
+.addsong-cancel-btn:hover { background: rgba(160,140,220,0.12); }
+
+
+.addsong-circles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.addsong-circle-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.addsong-circle-item:hover { opacity: 1; transform: scale(1.05); }
+.addsong-circle-item.selected { opacity: 1; }
+.addsong-circle-item.selected .addsong-circle-avatar {
+  border: 2px solid #7c4dff;
+  box-shadow: 0 0 0 3px rgba(124,77,255,0.25);
+}
+.addsong-circle-avatar {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: #2a2450;
+  border: 2px solid #3a3060;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 600; color: #c4b5fd;
+  overflow: hidden;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.addsong-circle-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.addsong-add-circle {
+  background: #1e1b3a;
+  border: 2px dashed #4a4070;
+  color: #7c4dff; font-size: 22px;
+}
+.addsong-circle-name {
+  font-size: 11px; color: #a09abf;
+  text-align: center; max-width: 64px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+
+.addsong-albums-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.addsong-album-card {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+  cursor: pointer; opacity: 0.7;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.addsong-album-card:hover { opacity: 1; transform: scale(1.04); }
+.addsong-album-card.selected { opacity: 1; }
+.addsong-album-card.selected .addsong-album-cover {
+  border: 2px solid #7c4dff;
+  box-shadow: 0 0 0 3px rgba(124,77,255,0.25);
+}
+.addsong-album-cover {
+  width: 64px; height: 64px;
+  border-radius: 10px;
+  background: #2a2450;
+  border: 2px solid #3a3060;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; overflow: hidden;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+.addsong-album-cover img { width: 100%; height: 100%; object-fit: cover; }
+.addsong-add-square {
+  background: #1e1b3a;
+  border: 2px dashed #4a4070;
+  color: #7c4dff; font-size: 22px;
+}
+.addsong-album-name {
+  font-size: 11px; color: #a09abf;
+  text-align: center; max-width: 68px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+
+.addsong-upload-box {
+  border: 2px dashed #4a4070;
+  border-radius: 12px; padding: 24px;
+  text-align: center; cursor: pointer;
+  background: #1e1b3a;
+  transition: border-color 0.2s, background 0.2s;
+  margin-bottom: 8px;
+}
+.addsong-upload-box:hover {
+  border-color: #7c4dff;
+  background: #251f45;
+}
+.addsong-upload-placeholder,
+.addsong-upload-selected {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+}
+.addsong-upload-icon { font-size: 28px; }
+.addsong-upload-text { font-size: 14px; color: #c4b5fd; font-weight: 500; }
+.addsong-upload-hint { font-size: 12px; color: #6b6490; }
+.addsong-upload-filename { font-size: 14px; color: #e0d8ff; font-weight: 500; }
+.addsong-upload-change { font-size: 12px; color: #7c4dff; }

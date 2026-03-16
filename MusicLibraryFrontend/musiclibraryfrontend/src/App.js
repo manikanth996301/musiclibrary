@@ -1,5 +1,4 @@
-
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -13,125 +12,136 @@ import EditSong from "./admin/EditSong";
 import Navbar from "./components/Navbar";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
-<Route path="/forgot-password" element={<ForgotPassword />} />
-function Layout() {
-  const location = useLocation();
+import "./styles/App.css";
+
+
+function getRole() {
+  const token = localStorage.getItem("token");
+  if (!token) return null;
+  try {
+    return JSON.parse(atob(token.split(".")[1])).role;
+  } catch {
+    return null;
+  }
+}
+
+function PrivateRoute({ children }) {
   const isLoggedIn = localStorage.getItem("token");
+  return isLoggedIn ? children : <Navigate to="/login" />;
+}
 
-  const hideNavbar =
-    location.pathname === "/login" || location.pathname === "/register";
 
+function AdminRoute({ children }) {
+  const isLoggedIn = localStorage.getItem("token");
+  if (!isLoggedIn) return <Navigate to="/login" />;
+  if (getRole() !== "admin") return <Navigate to="/songs" />;
+  return children;
+}
+
+
+function Layout() {
+  const location   = useLocation();
+  const isLoggedIn = localStorage.getItem("token");
   const [currentSong, setCurrentSong] = useState(null);
 
+  
+  const audioRef = useRef(null);
+
+  useEffect(() => {
+    if (audioRef.current && currentSong) {
+      audioRef.current.load();
+      audioRef.current.play().catch(err => console.error("Playback error:", err));
+    }
+  }, [currentSong]);
+
+  const hideNavbar =
+    location.pathname === "/login"    ||
+    location.pathname === "/register" ||
+    location.pathname.startsWith("/forgot-password") ||
+    location.pathname.startsWith("/reset-password");
+
   const stopSong = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
     setCurrentSong(null);
   };
 
   return (
-    <>
-      {isLoggedIn && !hideNavbar && <Navbar />}
+    <div className="app-shell">
 
-      <Routes>
-        <Route path="/" element={<Navigate to="/login" />} />
-
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-
-        <Route
-          path="/songs"
-          element={
-            isLoggedIn ? (
-              <Songs setCurrentSong={setCurrentSong} />
-            ) : (
-              <Navigate to="/login" />
-            )
-          }
-        />
-
-        <Route
-          path="/songs/:id"
-          element={
-            isLoggedIn ? (
-              <SongDetails setCurrentSong={setCurrentSong} />
-            ) : (
-              <Navigate to="/login" />
-            )
-          }
-        />
-
-        <Route
-          path="/playlists"
-          element={isLoggedIn ? <Playlists /> : <Navigate to="/login" />}
-        />
+      
+      {isLoggedIn && !hideNavbar && (
+        <aside className="sidebar">
+          <Navbar />
+        </aside>
+      )}
 
      
-                <Route
-  path="/playlists/:id"
-  element={
-    isLoggedIn ? (
-      <PlaylistDetails setCurrentSong={setCurrentSong} />
-    ) : (
-      <Navigate to="/login" />
-    )
-  }
-/>
+      <main className={`main-content ${(!isLoggedIn || hideNavbar) ? "no-sidebar" : ""}`}>
+        <Routes>
 
-        <Route
-          path="/admin"
-          element={isLoggedIn ? <AdminDashboard /> : <Navigate to="/login" />}
-        />
+        
+          <Route path="/"                      element={<Navigate to="/login" />} />
+          <Route path="/login"                 element={<Login />} />
+          <Route path="/register"              element={<Register />} />
+          <Route path="/forgot-password"       element={<ForgotPassword />} />
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
 
-        <Route
-          path="/admin/add-song"
-          element={isLoggedIn ? <AddSong /> : <Navigate to="/login" />}
-        />
+          <Route path="/songs" element={
+            <PrivateRoute><Songs setCurrentSong={setCurrentSong} /></PrivateRoute>
+          }/>
+          <Route path="/songs/:id" element={
+            <PrivateRoute><SongDetails setCurrentSong={setCurrentSong} /></PrivateRoute>
+          }/>
+          <Route path="/playlists" element={
+            <PrivateRoute><Playlists /></PrivateRoute>
+          }/>
+          <Route path="/playlists/:id" element={
+            <PrivateRoute><PlaylistDetails setCurrentSong={setCurrentSong} /></PrivateRoute>
+          }/>
 
-        <Route
-          path="/admin/edit-song/:id"
-          element={isLoggedIn ? <EditSong /> : <Navigate to="/login" />}
-        />
-<Route path="/forgot-password" element={<ForgotPassword />} />
-<Route path="/reset-password/:token" element={<ResetPassword />} />
-      </Routes>
+          <Route path="/admin" element={
+            <AdminRoute><AdminDashboard /></AdminRoute>
+          }/>
+          <Route path="/admin/add-song" element={
+            <AdminRoute><AddSong /></AdminRoute>
+          }/>
+          <Route path="/admin/edit-song/:id" element={
+            <AdminRoute><EditSong /></AdminRoute>
+          }/>
 
-      {currentSong && (
-        <div
-          style={{
-            position: "fixed",
-            bottom: 0,
-            width: "100%",
-            background: "#111",
-            padding: "10px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            color: "white",
-          }}
-        >
-          <span>🎵 Now Playing</span>
+         
+          <Route path="*" element={<Navigate to="/login" />} />
 
-          <audio controls autoPlay style={{ width: "70%" }}>
-            <source
-              src={`http://localhost:5000${currentSong}`}
-              type="audio/mpeg"
-            />
-          </audio>
+        </Routes>
+      </main>
 
-          <button
-            onClick={stopSong}
-            style={{
-              background: "red",
-              border: "none",
-              padding: "8px 12px",
-              color: "white",
-              cursor: "pointer",
-            }}
-          >
-            Stop
-          </button>
+      {currentSong && isLoggedIn && !hideNavbar && (
+        <div className="bottom-player">
+          <div className="now-playing-info">
+            <div className="np-thumb">🎵</div>
+            <div>
+              <div className="np-title">Now Playing</div>
+              <div className="np-artist">Your Music</div>
+            </div>
+          </div>
+          <div className="player-center">
+            
+            <audio
+              ref={audioRef}
+              controls
+              className="audio-player"
+            >
+              <source src={`http://localhost:5000${currentSong}`} type="audio/mpeg" />
+            </audio>
+          </div>
+          <button className="stop-btn" onClick={stopSong}>■ Stop</button>
         </div>
       )}
-    </>
+
+    </div>
   );
 }
 

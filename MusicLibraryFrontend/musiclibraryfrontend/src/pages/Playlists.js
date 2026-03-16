@@ -1,247 +1,162 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import playlist from "../assets/playlist.jpg";
+import "../styles/Playlists.css";
+
+const COLORS = ["pl-c0", "pl-c1", "pl-c2", "pl-c3", "pl-c4"];
+const ICONS  = ["🎵", "🎸", "🎤", "🎹", "🎷"];
 
 function Playlists() {
-
-  const [playlists, setPlaylists] = useState([]);
+  const [playlists, setPlaylists]     = useState([]);
   const [playlistName, setPlaylistName] = useState("");
-  const [editingId, setEditingId] = useState(null);
-  const [editName, setEditName] = useState("");
+  const [editingId, setEditingId]     = useState(null);
+  const [editName, setEditName]       = useState("");
 
-  useEffect(() => {
-    fetchPlaylists();
-  }, []);
+  useEffect(() => { fetchPlaylists(); }, []);
 
   const fetchPlaylists = async () => {
     try {
-
       const token = localStorage.getItem("token");
-
-      const response = await axios.get(
-        "http://localhost:5000/api/playlists",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
-      setPlaylists(response.data);
-
-    } catch (error) {
-      console.error("Error fetching playlists");
-    }
+      const res = await axios.get("http://localhost:5000/api/playlists", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      setPlaylists(res.data);
+    } catch (e) { console.error("Error fetching playlists"); }
   };
 
   const createPlaylist = async (e) => {
-
     e.preventDefault();
-
+    if (!playlistName.trim()) return;
     try {
-
       const token = localStorage.getItem("token");
-
       await axios.post(
         "http://localhost:5000/api/playlists",
         { playlistName },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
+        { headers: { Authorization: `Bearer ${token}` } }
       );
-
       setPlaylistName("");
       fetchPlaylists();
-
-    } catch (error) {
-      console.error("Error creating playlist");
-    }
-
+    } catch (e) { console.error("Error creating playlist"); }
   };
 
   const deletePlaylist = async (id) => {
-
     try {
-
       const token = localStorage.getItem("token");
-
-      await axios.delete(
-        `http://localhost:5000/api/playlists/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
-
+      await axios.delete(`http://localhost:5000/api/playlists/${id}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       fetchPlaylists();
-
-    } catch (error) {
-      console.error("Error deleting playlist");
-    }
-
+    } catch (e) { console.error("Error deleting playlist"); }
   };
 
-  const startEdit = (playlist) => {
-
-    const pid = playlist._id || playlist.id;
-
-    setEditingId(pid);
-    setEditName(playlist.playlistName);
-
+  const startEdit = (pl) => {
+    setEditingId(pl._id || pl.id);
+    setEditName(pl.playlistName);
   };
 
   const updatePlaylist = async (id) => {
-
     try {
-
       const token = localStorage.getItem("token");
-
       await axios.put(
         `http://localhost:5000/api/playlists/${id}`,
         { playlistName: editName },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
+        { headers: { Authorization: `Bearer ${token}` } }
       );
-
       setEditingId(null);
       setEditName("");
       fetchPlaylists();
-
-    } catch (error) {
-      console.error("Error updating playlist");
-    }
-
+    } catch (e) { console.error("Error updating playlist"); }
   };
 
   return (
+    <div className="playlists-page">
 
-    <div
-      style={{
-        minHeight: "100vh",
-        backgroundImage: `url(${playlist})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundAttachment: "fixed"
-      }}
-    >
-
-      <div
-        style={{
-          background: "rgba(255,255,255,0.6)",
-          minHeight: "100vh",
-          paddingTop: "50px"
-        }}
-      >
-
-        <div className="container">
-
-          <h2>My Playlists</h2>
-
-          <form onSubmit={createPlaylist} className="mb-4">
-
-            <input
-              type="text"
-              placeholder="Playlist Name"
-              className="form-control mb-2"
-              value={playlistName}
-              onChange={(e) => setPlaylistName(e.target.value)}
-              required
-            />
-
-            <button type="submit" className="btn btn-success">
-              Create Playlist
-            </button>
-
-          </form>
-
-          <ul className="list-group">
-
-            {playlists.map((playlist, index) => {
-
-              const pid = playlist._id || playlist.id;
-
-              return (
-
-                <li
-                  key={pid || index}
-                  className="list-group-item d-flex justify-content-between align-items-center"
-                >
-
-                  {editingId === pid ? (
-
-                    <>
-                      <input
-                        className="form-control me-2"
-                        value={editName}
-                        onChange={(e) => setEditName(e.target.value)}
-                      />
-
-                      <button
-                        className="btn btn-primary btn-sm me-2"
-                        onClick={() => updatePlaylist(pid)}
-                      >
-                        Save
-                      </button>
-
-                      <button
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => setEditingId(null)}
-                      >
-                        Cancel
-                      </button>
-                    </>
-
-                  ) : (
-
-                    <>
-                      <Link to={`/playlists/${pid}`}>
-                        {playlist.playlistName}
-                      </Link>
-
-                      <div>
-
-                        <button
-                          className="btn btn-warning btn-sm me-2"
-                          onClick={() => startEdit(playlist)}
-                        >
-                          Edit
-                        </button>
-
-                        <button
-                          className="btn btn-danger btn-sm"
-                          onClick={() => deletePlaylist(pid)}
-                        >
-                          Delete
-                        </button>
-
-                      </div>
-                    </>
-
-                  )}
-
-                </li>
-
-              );
-
-            })}
-
-          </ul>
-
-        </div>
-
+     
+      <div className="pl-topbar">
+        <div className="pl-eyebrow">Your Collection</div>
+        <h1 className="pl-title">My Playlists</h1>
       </div>
 
+      <form className="pl-create-bar" onSubmit={createPlaylist}>
+        <input
+          className="pl-create-input"
+          type="text"
+          placeholder="Name your new playlist..."
+          value={playlistName}
+          onChange={(e) => setPlaylistName(e.target.value)}
+          required
+        />
+        <button type="submit" className="pl-create-btn">
+          ＋ Create Playlist
+        </button>
+      </form>
+
+      <div className="pl-section-label">All Playlists</div>
+
+    
+      <div className="pl-grid">
+        {playlists.length === 0 && (
+          <div className="pl-empty">No playlists yet — create one above</div>
+        )}
+
+        {playlists.map((pl, i) => {
+          const pid = pl._id || pl.id;
+          const colorClass = COLORS[i % 5];
+          const icon = ICONS[i % 5];
+
+       
+          if (editingId === pid) {
+            return (
+              <div key={pid} className="pl-edit-card">
+                <input
+                  className="pl-edit-input"
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  autoFocus
+                />
+                <div className="pl-edit-btns">
+                  <button className="pl-save-btn" onClick={() => updatePlaylist(pid)}>
+                    Save
+                  </button>
+                  <button className="pl-cancel-btn" onClick={() => setEditingId(null)}>
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            );
+          }
+
+        
+          return (
+            <div key={pid} className="pl-card">
+              <Link to={`/playlists/${pid}`} className="pl-art-link">
+                <div className={`pl-art ${colorClass}`}>
+                  <span className="pl-art-icon">{icon}</span>
+                  <div className="pl-art-overlay">
+                    <div className="pl-play-circle">▶</div>
+                  </div>
+                </div>
+              </Link>
+              <Link to={`/playlists/${pid}`} className="pl-name">
+                {pl.playlistName}
+              </Link>
+              <div className="pl-count">
+                {pl.songs?.length ?? 0} songs
+              </div>
+              <div className="pl-actions">
+                <button className="pl-act-btn pl-edit-btn" onClick={() => startEdit(pl)}>
+                  Edit
+                </button>
+                <button className="pl-act-btn pl-del-btn" onClick={() => deletePlaylist(pid)}>
+                  Delete
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
-
   );
-
 }
 
 export default Playlists;
